@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From curriculum pack to a reusable lesson factory</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif);background:var(--background, light-dark(#f6f5ef,#101613));color:var(--foreground, light-dark(#17211b,#edf3ee));line-height:1.32}
+.page{max-width:1160px;margin:0 auto;padding:26px 22px 20px}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground, light-dark(#52645c,#9db3a8));font-weight:700;margin:0 0 6px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:760}
+.lede{font-size:15px;color:var(--muted-foreground, light-dark(#52645c,#9db3a8));margin:0 0 16px;max-width:920px}
+.dest{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.dest li{font-size:12.5px;font-weight:600;padding:6px 10px;border:1px solid var(--border, light-dark(#d6ddd7,#33433c));border-radius:999px;background:var(--card, light-dark(#ffffff,#17201c))}
+.flow{display:flex;flex-direction:column;gap:11px}
+.band{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:stretch}
+.band-label{font-size:11.5px;line-height:1.15;font-weight:760;letter-spacing:.08em;text-transform:uppercase;color:var(--primary, light-dark(#0f766e,#5eead4));padding:10px 4px 10px 0;border-right:2px solid var(--border, light-dark(#d6ddd7,#33433c))}
+.row{display:flex;align-items:stretch;gap:8px;min-width:0}
+.step{flex:1 1 0;min-width:0;background:var(--card, light-dark(#ffffff,#17201c));border:1px solid var(--border, light-dark(#d6ddd7,#33433c));border-radius:14px;padding:12px 13px 11px;display:flex;flex-direction:column;gap:5px}
+.step-top{display:flex;align-items:center;gap:7px;min-width:0}
+.num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;border-radius:999px;font-size:12px;font-weight:800;background:var(--primary, light-dark(#0f766e,#5eead4));color:var(--primary-foreground, light-dark(#ffffff,#06231f))}
+h3{font-size:14px;line-height:1.22;margin:0;font-weight:730;letter-spacing:-.005em}
+.step p{font-size:12.4px;line-height:1.36;color:var(--muted-foreground, light-dark(#52645c,#9db3a8));margin:0}
+.out{font-size:11.8px;line-height:1.3;margin-top:auto;padding-top:6px;border-top:1px dashed var(--border, light-dark(#d6ddd7,#33433c))}
+.out b{color:var(--foreground, light-dark(#17211b,#edf3ee));font-weight:650}
+.arrow{display:flex;align-items:center;justify-content:center;flex:0 0 20px;color:var(--muted-foreground, light-dark(#7b8c84,#7d958a));font-size:19px;line-height:1}
+.loop{margin:14px 0 0 128px;padding:10px 12px;border-left:3px solid var(--primary, light-dark(#0f766e,#5eead4));background:var(--accent, light-dark(#e7f1ed,#18302a));border-radius:0 10px 10px 0;font-size:12.5px;color:var(--foreground, light-dark(#17211b,#edf3ee))}
+.loop b{font-weight:730}
+.foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin:18px 0 0;padding-top:12px;border-top:1px solid var(--border, light-dark(#d6ddd7,#33433c));font-size:12px;color:var(--muted-foreground, light-dark(#52645c,#9db3a8))}
+.foot strong{color:var(--foreground, light-dark(#17211b,#edf3ee));font-weight:700}
+.note{font-size:11.4px;color:var(--muted-foreground, light-dark(#52645c,#9db3a8));margin-top:8px}
+.toplink{display:inline-block;font-size:12.5px;font-weight:700;color:var(--primary, light-dark(#0f766e,#5eead4));text-decoration:none;margin:0 0 10px}.toplink:hover{text-decoration:underline}
+@media (max-width:760px){
+  .page{padding:18px 14px}
+  h1{font-size:24px}
+  .band{grid-template-columns:1fr;gap:4px}
+  .band-label{border-right:0;border-bottom:1px solid var(--border, light-dark(#d6ddd7,#33433c));padding:4px 0 6px}
+  .row{flex-direction:column}
+  .arrow{flex-basis:14px;transform:rotate(90deg);font-size:17px}
+  .loop{margin-left:0}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="toplink" href="index.html">← Play the 3-question prototype</a>
+  <p class="kicker">Proposed build flow · for your 10-week math program</p>
+  <h1>From your curriculum pack to a reusable lesson factory</h1>
+  <p class="lede">A concrete way to deliver 50 daily lessons while building the production system that makes later lessons faster, cheaper and consistent.</p>
+  <ul class="dest">
+    <li>10 weeks · 50 days</li>
+    <li>~20 min/day</li>
+    <li>Desktop + tablet</li>
+    <li>Reusable templates &amp; automated assembly</li>
+  </ul>
+  <section class="flow" aria-label="Proposed production flow">
+    <div class="band">
+      <div class="band-label">Phase 1<br>Align &amp; prepare</div>
+      <div class="row">
+        <article class="step">
+          <div class="step-top"><span class="num">1</span><h3>Receive the curriculum pack</h3></div>
+          <p>Lesson scripts, graphics, audio, design specs and answer keys arrive from your team.</p>
+          <div class="out"><b>Output:</b> one content inventory; nothing starts from guesswork.</div>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="step">
+          <div class="step-top"><span class="num">2</span><h3>Check &amp; normalize the content</h3></div>
+          <p>Flag missing assets, mismatched timings or ambiguous questions; turn each lesson into a structured manifest.</p>
+          <div class="out"><b>Output:</b> a checklist of questions for you + an approved lesson manifest.</div>
+        </article>
+      </div>
+    </div>
+    <div class="band">
+      <div class="band-label">Phase 2<br>Build reusable core</div>
+      <div class="row">
+        <article class="step">
+          <div class="step-top"><span class="num">3</span><h3>Build reusable activity templates</h3></div>
+          <p>One configurable set for animated instruction + narration, drag-and-drop and timed exercises, answer validation, scoring and feedback.</p>
+          <div class="out"><b>Output:</b> templates that accept new numbers, text and media without new code.</div>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="step">
+          <div class="step-top"><span class="num">4</span><h3>Automate lesson assembly</h3></div>
+          <p>A script reads the manifest and supplied assets, syncs character narration and word highlighting, and packages a complete lesson.</p>
+          <div class="out"><b>Output:</b> consistent lesson packages; track minutes-per-lesson saved.</div>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="step">
+          <div class="step-top"><span class="num">5</span><h3>Build the learning platform</h3></div>
+          <p>Responsive desk/tablet lesson player, student accounts, progress tracking, dashboards, database and payments.</p>
+          <div class="out"><b>Output:</b> a working platform, not a mock-up.</div>
+        </article>
+      </div>
+    </div>
+    <div class="band">
+      <div class="band-label">Phase 3<br>Verify &amp; hand over</div>
+      <div class="row">
+        <article class="step">
+          <div class="step-top"><span class="num">6</span><h3>Test, review, then publish</h3></div>
+          <p>Automated tests for scoring, timing, scoring logic and assets; human review gate before any lesson goes live.</p>
+          <div class="out"><b>Output:</b> tested lessons + your approval on every release.</div>
+        </article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="step">
+          <div class="step-top"><span class="num">7</span><h3>Document and hand over</h3></div>
+          <p>Architecture notes, content schema, template guide, how to add a new lesson, source code and a walkthrough.</p>
+          <div class="out"><b>Output:</b> your team can run it without depending on me long-term.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <div class="loop"><b>Feedback loop:</b> every approved lesson feeds the template library and the assembly script. The target is measurable: fewer manual hours per lesson each week, while quality stays consistent.</div>
+  <div class="foot">
+    <span><strong>Build evidence:</strong></span>
+    <span>12 years in games</span>
+    <span>WindOps — live demo, 372 tests</span>
+    <span>Cross-border pricing — 68 APIs</span>
+    <span>Model Council — 2,495 judgments</span>
+    <span>Microsoft Certified Educator (MCE)</span>
+    <span>AI-assisted development: Cursor / OpenCode</span>
+  </div>
+  <p class="note">A proposed flow based on your job post; the build has not started. I would use your real curriculum materials to estimate phases, hours and cost.</p>
+</main>
+</body>
+</html>

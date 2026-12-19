@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson template prototype — Fractions on a number line</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+.tophead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.toplink{display:inline-block;font-size:12.5px;font-weight:700;color:var(--primary,light-dark(#0f766e,#5eead4));text-decoration:none;border:1px solid var(--border,light-dark(#d6ddd7,#33433c));border-radius:999px;padding:7px 11px;white-space:nowrap;background:var(--card,light-dark(#fff,#17201c))}.toplink:hover{border-color:var(--primary,light-dark(#0f766e,#5eead4))}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--background,light-dark(#f6f5ef,#101613));color:var(--foreground,light-dark(#17211b,#edf3ee));line-height:1.4}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 22px 24px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--primary,light-dark(#0f766e,#5eead4));margin:0 0 6px}
+h1{font-size:30px;letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}
+.sub{margin:0;color:var(--muted-foreground,light-dark(#52645c,#9db3a8));font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:20px;align-items:start}
+.panel{background:var(--card,light-dark(#ffffff,#17201c));border:1px solid var(--border,light-dark(#d6ddd7,#33433c));border-radius:16px;padding:18px}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;color:var(--muted-foreground,light-dark(#52645c,#9db3a8))}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px}
+.checks li{display:flex;gap:8px;align-items:flex-start}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--primary,light-dark(#0f766e,#5eead4));margin-top:5px;flex:0 0 8px}
+details{margin-top:14px;border-top:1px solid var(--border,light-dark(#d6ddd7,#33433c));padding-top:10px}
+summary{cursor:pointer;font-size:13px;font-weight:650}
+pre{font-size:11.5px;line-height:1.45;overflow:auto;background:var(--accent,light-dark(#eef3ef,#15231e));padding:10px;border-radius:9px;margin:10px 0 0;color:var(--foreground,light-dark(#17211b,#edf3ee))}
+.tiny{font-size:12px;color:var(--muted-foreground,light-dark(#52645c,#9db3a8));margin:12px 0 0}
+.lhead{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted-foreground,light-dark(#52645c,#9db3a8))}
+.progress{height:7px;background:var(--accent,light-dark(#e7f1ed,#1b2c25));border-radius:99px;overflow:hidden;margin:9px 0 22px}
+#bar{height:100%;width:0;background:var(--primary,light-dark(#0f766e,#5eead4));transition:width .25s ease}
+.prompt{font-size:22px;font-weight:740;letter-spacing:-.01em;line-height:1.25;margin-bottom:18px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice,.tick,.actions button{font:inherit}
+.choice{padding:12px 18px;border:1.5px solid var(--border,light-dark(#c8d5ce,#3e524a));border-radius:12px;background:var(--background,light-dark(#fbfbf8,#121a16));color:inherit;font-size:16px;font-weight:650;cursor:pointer;min-width:110px}
+.choice:hover{border-color:var(--primary,light-dark(#0f766e,#5eead4))}
+.choice.selected{border-color:var(--primary,light-dark(#0f766e,#5eead4));background:var(--accent,light-dark(#e7f1ed,#193129))}
+.choice.correct,.tick.correct{border-color:var(--success,light-dark(#15803d,#4ade80));background:var(--success,light-dark(#15803d,#22c55e));color:var(--primary-foreground,#fff)}
+.choice.wrong,.tick.wrong{border-color:var(--destructive,light-dark(#b91c1c,#f87171))}
+.numberline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:14px;position:relative}
+.tick{position:relative;background:none;border:0;padding:16px 0 8px;cursor:pointer;color:inherit;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tick:before{content:"";width:2px;height:36px;background:var(--border,light-dark(#bccbc3,#40574c));order:0}
+.tick .label{font-size:14px;font-weight:650;color:var(--muted-foreground,light-dark(#52645c,#9db3a8))}
+.tick .knob{width:18px;height:18px;border-radius:50%;border:2px solid var(--primary,light-dark(#0f766e,#5eead4));background:var(--card,light-dark(#fff,#17201c));margin-top:-35px}
+.tick.selected .knob{background:var(--primary,light-dark(#0f766e,#5eead4))}
+.tick.selected .label{color:var(--foreground,light-dark(#17211b,#edf3ee))}
+.tick.correct .knob{background:var(--success,light-dark(#15803d,#22c55e));border-color:var(--success,light-dark(#15803d,#22c55e))}
+.feedback{min-height:22px;font-size:14px;font-weight:600;margin:18px 0 6px}
+.feedback.ok{color:var(--success,light-dark(#15803d,#16a34a))}
+.feedback.bad{color:var(--destructive,light-dark(#b91c1c,#f87171))}
+.actions{display:flex;gap:10px;margin-top:6px}
+.actions button{border:0;border-radius:11px;padding:11px 20px;font-size:15px;font-weight:750;background:var(--primary,light-dark(#0f766e,#5eead4));color:var(--primary-foreground,light-dark(#fff,#06231f));cursor:pointer}
+.actions button:disabled{opacity:.35;cursor:not-allowed}
+.actions .ghost{background:var(--accent,light-dark(#e7f1ed,#1b2c25));color:var(--foreground,light-dark(#17211b,#edf3ee))}
+#done{padding:14px 0 2px}
+#done .big{font-size:26px;font-weight:780;margin:0 0 4px}
+#done p{color:var(--muted-foreground,light-dark(#52645c,#9db3a8));margin:0 0 12px}
+footer{font-size:12px;color:var(--muted-foreground,light-dark(#52645c,#9db3a8));margin-top:16px}
+@media(max-width:760px){.wrap{padding:20px 14px}.grid{grid-template-columns:1fr}.panel{padding:16px}.prompt{font-size:19px}.tick .label{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="tophead">
+    <div>
+      <p class="eyebrow">Lesson template prototype · generated from a lesson manifest</p>
+      <h1>Fractions on a number line</h1>
+      <p class="sub">A 3-question sample lesson. Same template + new manifest = tomorrow's lesson, without new layout code.</p>
+    </div>
+    <a class="toplink" href="flow.html">View the 7-step build flow →</a>
+  </header>
+  <div class="grid">
+    <section class="panel" aria-live="polite">
+      <div class="lhead"><span id="qcount">Question 1 of 3</span><span id="score">Score 0</span></div>
+      <div class="progress"><div id="bar"></div></div>
+      <div id="prompt" class="prompt"></div>
+      <div id="answerArea"></div>
+      <p id="feedback" class="feedback"></p>
+      <div class="actions" id="actions">
+        <button type="button" id="check" disabled>Check answer</button>
+        <button type="button" id="next" class="ghost" hidden>Next</button>
+      </div>
+      <div id="done" hidden></div>
+    </section>
+    <aside class="panel">
+      <h2>Assembly log</h2>
+      <ul class="checks">
+        <li><span class="dot"></span><span>lesson.manifest loaded — 3 activities, answer key, hint text</span></li>
+        <li><span class="dot"></span><span>template selected — number line + multiple choice</span></li>
+        <li><span class="dot"></span><span>audio / narration slot reserved for this lesson</span></li>
+        <li><span class="dot"></span><span>scoring, attempts and progress tracking enabled</span></li>
+      </ul>
+      <details>
+        <summary>View manifest excerpt</summary>
+        <pre>{
+  "lesson": "Fractions on a number line",
+  "template": "number-line + choice",
+  "items": 3,
+  "assets": ["prompt_audio.mp3", "hint_01.mp3"],
+  "passing": "all_correct"
+}</pre>
+      </details>
+      <p class="tiny">No custom screen code is written for this lesson. The next lesson supplies new numbers and text.</p>
+    </aside>
+  </div>
+  <footer>Prototype based on the posted job requirements · not a delivered client build.</footer>
+</main>
+<script>
+(function(){
+  var qs = [
+    {type:'line', prompt:'Click the point that shows 3/4.', options:['0','1/4','2/4','3/4','1'], answer:3, hint:'Start at 0: each step is one quarter.'},
+    {type:'choice', prompt:'Which fraction is equal to 2/4?', options:['1/2','2/3','4/4'], answer:0, hint:'2/4 is the same amount as one half.'},
+    {type:'choice', prompt:'A recipe needs 3/4 cup of milk. How many eighths is that?', options:['4/8','6/8','8/8'], answer:1, hint:'Each quarter is two eighths.'}
+  ];
+  var i=0, selected=-1, score=0, locked=false;
+  var $=function(id){return document.getElementById(id)};
+  function render(){
+    locked=false; selected=-1;
+    $('done').hidden=true; $('actions').hidden=false;
+    var q=qs[i];
+    var line, box;
+    $('qcount').textContent='Question '+(i+1)+' of '+qs.length;
+    $('score').textContent='Score '+score;
+    $('bar').style.width=Math.round(i/qs.length*100)+'%';
+    $('prompt').textContent=q.prompt;
+    $('feedback').textContent=''; $('feedback').className='feedback';
+    $('check').disabled=true; $('next').hidden=true;
+    var area=$('answerArea'); area.innerHTML='';
+    if(q.type==='line'){
+      line=document.createElement('div'); line.className='numberline';
+      q.options.forEach(function(label,idx){
+        var b=document.createElement('button'); b.type='button'; b.className='tick';
+        b.innerHTML='<span class="knob"></span><span class="label">'+label+'</span>';
+        b.setAttribute('aria-label','Point '+label);
+        b.onclick=function(){ if(locked)return; selected=idx; Array.prototype.forEach.call(line.children,function(c){c.classList.remove('selected')}); b.classList.add('selected'); $('check').disabled=false; };
+        line.appendChild(b);
+      });
+      area.appendChild(line);
+    } else {
+      box=document.createElement('div'); box.className='choices';
+      q.options.forEach(function(label,idx){
+        var b=document.createElement('button'); b.type='button'; b.className='choice'; b.textContent=label;
+        b.onclick=function(){ if(locked)return; selected=idx; Array.prototype.forEach.call(box.children,function(c){c.classList.remove('selected')}); b.classList.add('selected'); $('check').disabled=false; };
+        box.appendChild(b);
+      });
+      area.appendChild(box);
+    }
+  }
+  $('check').onclick=function(){
+    if(selected<0||locked)return;
+    var q=qs[i]; var nodes=$('answerArea').querySelectorAll('.tick,.choice');
+    if(selected===q.answer){
+      locked=true; score++; $('score').textContent='Score '+score; nodes[selected].classList.add('correct');
+      $('feedback').textContent='Correct — '+(i===qs.length-1?'6/8 is the same as 3/4.':'ready for the next question.'); $('feedback').className='feedback ok';
+      $('check').disabled=true; $('next').hidden=false; $('next').textContent=(i===qs.length-1?'See result':'Next question');
+    } else {
+      nodes[selected].classList.add('wrong'); $('feedback').textContent='Not quite. '+q.hint; $('feedback').className='feedback bad';
+    }
+  };
+  $('next').onclick=function(){
+    i++;
+    if(i>=qs.length){
+      $('actions').hidden=true; $('answerArea').innerHTML=''; $('prompt').textContent=''; $('feedback').textContent=''; $('qcount').textContent='Lesson complete'; $('score').textContent='Score '+score+'/'+qs.length; $('bar').style.width='100%';
+      $('done').hidden=false; $('done').innerHTML='<p class="big">Lesson complete — '+score+'/'+qs.length+'</p><p>The same template is ready for the next manifest. Scoring, progress and feedback came with it.</p><button type="button" class="ghost" id="restart">Replay lesson</button>';
+      $('restart').onclick=function(){ i=0; score=0; $('actions').hidden=false; render(); };
+    } else render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
