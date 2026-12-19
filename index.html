@@ -5,164 +5,1087 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesson template prototype — Fractions on a number line</title>
 <style>
-:root{color-scheme:light dark}
-*{box-sizing:border-box}
-.tophead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.toplink{display:inline-block;font-size:12.5px;font-weight:700;color:var(--primary,light-dark(#0f766e,#5eead4));text-decoration:none;border:1px solid var(--border,light-dark(#d6ddd7,#33433c));border-radius:999px;padding:7px 11px;white-space:nowrap;background:var(--card,light-dark(#fff,#17201c))}.toplink:hover{border-color:var(--primary,light-dark(#0f766e,#5eead4))}
-body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--background,light-dark(#f6f5ef,#101613));color:var(--foreground,light-dark(#17211b,#edf3ee));line-height:1.4}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 22px 24px}
-.eyebrow{font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--primary,light-dark(#0f766e,#5eead4));margin:0 0 6px}
-h1{font-size:30px;letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}
-.sub{margin:0;color:var(--muted-foreground,light-dark(#52645c,#9db3a8));font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:20px;align-items:start}
-.panel{background:var(--card,light-dark(#ffffff,#17201c));border:1px solid var(--border,light-dark(#d6ddd7,#33433c));border-radius:16px;padding:18px}
-.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;color:var(--muted-foreground,light-dark(#52645c,#9db3a8))}
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px}
-.checks li{display:flex;gap:8px;align-items:flex-start}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--primary,light-dark(#0f766e,#5eead4));margin-top:5px;flex:0 0 8px}
-details{margin-top:14px;border-top:1px solid var(--border,light-dark(#d6ddd7,#33433c));padding-top:10px}
-summary{cursor:pointer;font-size:13px;font-weight:650}
-pre{font-size:11.5px;line-height:1.45;overflow:auto;background:var(--accent,light-dark(#eef3ef,#15231e));padding:10px;border-radius:9px;margin:10px 0 0;color:var(--foreground,light-dark(#17211b,#edf3ee))}
-.tiny{font-size:12px;color:var(--muted-foreground,light-dark(#52645c,#9db3a8));margin:12px 0 0}
-.lhead{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted-foreground,light-dark(#52645c,#9db3a8))}
-.progress{height:7px;background:var(--accent,light-dark(#e7f1ed,#1b2c25));border-radius:99px;overflow:hidden;margin:9px 0 22px}
-#bar{height:100%;width:0;background:var(--primary,light-dark(#0f766e,#5eead4));transition:width .25s ease}
-.prompt{font-size:22px;font-weight:740;letter-spacing:-.01em;line-height:1.25;margin-bottom:18px}
+/* ===================================================================
+   DESIGN TOKENS  (light/dark via light-dark(), DESIGN.md §2–§7)
+   =================================================================== */
+:root{
+  color-scheme:light dark;
+  /* Surfaces */
+  --background:light-dark(#f6f5ef,#101613);
+  --foreground:light-dark(#17211b,#edf3ee);
+  --card:light-dark(#ffffff,#17201c);
+  --border:light-dark(#d6ddd7,#33433c);
+  --muted-foreground:light-dark(#52645c,#9db3a8);
+  /* Interactive */
+  --primary:light-dark(#0f766e,#5eead4);
+  --primary-foreground:light-dark(#ffffff,#06231f);
+  --accent:light-dark(#eef3ef,#1b2c25);
+  /* Semantic */
+  --success:light-dark(#15803d,#22c55e);
+  --destructive:light-dark(#b91c1c,#f87171);
+  --reward:light-dark(#ca8a04,#fbbf24);
+  /* Spacing (4px base) */
+  --space-1:4px;--space-2:8px;--space-3:12px;
+  --space-4:16px;--space-5:20px;--space-6:24px;--space-7:28px;
+  /* Radii */
+  --radius-sm:9px;--radius-md:11px;--radius-lg:16px;
+  --radius-choice:12px;--radius-full:999px;
+  /* Type */
+  --font-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Code","Fira Code",monospace;
+}
+
+/* ===================================================================
+   RESET / BASE
+   =================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  background:var(--background);
+  color:var(--foreground);
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-wrap:anywhere;
+}
+
+/* Browser surface theming */
+::selection{background:var(--primary);color:var(--primary-foreground)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:var(--radius-sm)}
+
+/* ===================================================================
+   LAYOUT
+   =================================================================== */
+.wrap{max-width:1080px;margin:0 auto;padding:var(--space-7) 22px var(--space-6)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:var(--space-5);align-items:start}
+.grid > *{min-width:0}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 300px}}
+
+/* ===================================================================
+   HEADER
+   =================================================================== */
+.tophead{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3);flex-wrap:wrap}
+.eyebrow{
+  font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--primary);margin:0 0 6px;
+}
+h1{font-size:30px;letter-spacing:-.02em;line-height:1.1;margin:0 0 6px;font-weight:700}
+.sub{margin:0;color:var(--muted-foreground);font-size:14px;line-height:1.4;max-width:48ch}
+.toplink{
+  display:inline-flex;align-items:center;gap:var(--space-1);
+  font-size:12.5px;font-weight:700;color:var(--primary);
+  text-decoration:none;
+  border:1px solid var(--border);border-radius:var(--radius-full);
+  padding:8px 14px;overflow-wrap:anywhere;
+  background:var(--card);
+  min-height:48px;
+  transition:border-color 120ms ease-out;
+}
+.toplink:hover{border-color:var(--primary)}
+
+/* ===================================================================
+   PANELS
+   =================================================================== */
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:var(--space-5);
+}
+
+/* ===================================================================
+   TRAIL  (3-stop progress indicator)
+   =================================================================== */
+.trail{
+  position:relative;
+  height:52px;
+  margin:var(--space-3) 0 var(--space-6);
+}
+.trail-track{
+  position:absolute;
+  top:20px;left:26px;right:26px;
+  height:3px;
+  background:var(--border);
+  border-radius:2px;
+}
+.trail-fill{
+  height:100%;width:100%;
+  background:var(--primary);
+  border-radius:2px;
+  transform-origin:left center;
+  transform:scaleX(0);
+  transition:transform 250ms ease;
+}
+.trail-stops{
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+  padding:0 4px;
+  height:100%;
+}
+.trail-stop{
+  display:flex;flex-direction:column;align-items:center;
+  width:48px;height:52px;
+  position:relative;
+}
+.trail-stop-num{
+  width:34px;height:34px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--muted-foreground);
+  transition:background-color 120ms ease-out,color 120ms ease-out,border-color 120ms ease-out;
+  position:relative;
+  z-index:1;
+}
+.trail-stop[data-state="current"] .trail-stop-num{
+  border-color:var(--primary);color:var(--primary);
+}
+.trail-stop[data-state="completed"] .trail-stop-num{
+  border-color:var(--primary);background:var(--primary);color:var(--primary-foreground);
+}
+.trail-pip{
+  position:absolute;
+  top:-6px;left:50%;
+  transform:translateX(-50%) scale(0);
+  opacity:0;
+  transition:transform 240ms cubic-bezier(.34,1.56,.64,1),opacity 200ms ease-out;
+}
+.trail-stop[data-state="current"] .trail-pip{
+  transform:translateX(-50%) scale(1);opacity:1;
+}
+
+/* ===================================================================
+   START SCREEN
+   =================================================================== */
+.start-screen{text-align:center;padding:var(--space-5) var(--space-3)}
+.pip-hero{display:block;margin:0 auto var(--space-4)}
+.start-title{font-size:22px;font-weight:740;letter-spacing:-.01em;margin:0 0 var(--space-2)}
+.start-mission{
+  font-size:14px;color:var(--muted-foreground);
+  margin:0 0 var(--space-5);line-height:1.5;max-width:38ch;
+  margin-left:auto;margin-right:auto;
+}
+.start-trail{
+  display:flex;align-items:center;justify-content:center;
+  gap:0;margin:0 auto var(--space-6);
+  max-width:220px;
+}
+.start-trail-seg{
+  width:40px;height:2px;background:var(--border);flex:0 0 40px;
+}
+.start-trail-dot{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;
+  background:var(--card);border:2px solid var(--border);
+  color:var(--muted-foreground);
+  flex:0 0 32px;
+}
+.start-btn{
+  border:0;border-radius:var(--radius-md);
+  padding:14px 36px;font-size:16px;font-weight:750;
+  background:var(--primary);color:var(--primary-foreground);
+  cursor:pointer;
+  min-height:48px;
+  transition:transform 120ms ease-out,opacity 120ms ease-out;
+}
+.start-btn:hover{opacity:.9}
+.start-btn:active{transform:scale(.98)}
+
+/* ===================================================================
+   GAME SCREEN
+   =================================================================== */
+.lhead{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;font-weight:700;color:var(--muted-foreground);
+}
+#score{display:inline-flex;align-items:center;gap:var(--space-1)}
+.icon-star-sm{flex:0 0 auto}
+
+.prompt{
+  font-size:22px;font-weight:740;letter-spacing:-.01em;line-height:1.25;
+  margin:var(--space-5) 0 var(--space-4);
+  transition:opacity 150ms ease-in-out;
+}
+.prompt.fading{opacity:0}
+
+/* --- Choice buttons (choice-type questions) --- */
 .choices{display:flex;flex-wrap:wrap;gap:10px}
-.choice,.tick,.actions button{font:inherit}
-.choice{padding:12px 18px;border:1.5px solid var(--border,light-dark(#c8d5ce,#3e524a));border-radius:12px;background:var(--background,light-dark(#fbfbf8,#121a16));color:inherit;font-size:16px;font-weight:650;cursor:pointer;min-width:110px}
-.choice:hover{border-color:var(--primary,light-dark(#0f766e,#5eead4))}
-.choice.selected{border-color:var(--primary,light-dark(#0f766e,#5eead4));background:var(--accent,light-dark(#e7f1ed,#193129))}
-.choice.correct,.tick.correct{border-color:var(--success,light-dark(#15803d,#4ade80));background:var(--success,light-dark(#15803d,#22c55e));color:var(--primary-foreground,#fff)}
-.choice.wrong,.tick.wrong{border-color:var(--destructive,light-dark(#b91c1c,#f87171))}
-.numberline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:14px;position:relative}
-.tick{position:relative;background:none;border:0;padding:16px 0 8px;cursor:pointer;color:inherit;display:flex;flex-direction:column;align-items:center;gap:8px}
-.tick:before{content:"";width:2px;height:36px;background:var(--border,light-dark(#bccbc3,#40574c));order:0}
-.tick .label{font-size:14px;font-weight:650;color:var(--muted-foreground,light-dark(#52645c,#9db3a8))}
-.tick .knob{width:18px;height:18px;border-radius:50%;border:2px solid var(--primary,light-dark(#0f766e,#5eead4));background:var(--card,light-dark(#fff,#17201c));margin-top:-35px}
-.tick.selected .knob{background:var(--primary,light-dark(#0f766e,#5eead4))}
-.tick.selected .label{color:var(--foreground,light-dark(#17211b,#edf3ee))}
-.tick.correct .knob{background:var(--success,light-dark(#15803d,#22c55e));border-color:var(--success,light-dark(#15803d,#22c55e))}
-.feedback{min-height:22px;font-size:14px;font-weight:600;margin:18px 0 6px}
-.feedback.ok{color:var(--success,light-dark(#15803d,#16a34a))}
-.feedback.bad{color:var(--destructive,light-dark(#b91c1c,#f87171))}
-.actions{display:flex;gap:10px;margin-top:6px}
-.actions button{border:0;border-radius:11px;padding:11px 20px;font-size:15px;font-weight:750;background:var(--primary,light-dark(#0f766e,#5eead4));color:var(--primary-foreground,light-dark(#fff,#06231f));cursor:pointer}
-.actions button:disabled{opacity:.35;cursor:not-allowed}
-.actions .ghost{background:var(--accent,light-dark(#e7f1ed,#1b2c25));color:var(--foreground,light-dark(#17211b,#edf3ee))}
-#done{padding:14px 0 2px}
-#done .big{font-size:26px;font-weight:780;margin:0 0 4px}
-#done p{color:var(--muted-foreground,light-dark(#52645c,#9db3a8));margin:0 0 12px}
-footer{font-size:12px;color:var(--muted-foreground,light-dark(#52645c,#9db3a8));margin-top:16px}
-@media(max-width:760px){.wrap{padding:20px 14px}.grid{grid-template-columns:1fr}.panel{padding:16px}.prompt{font-size:19px}.tick .label{font-size:12px}}
+.choice{
+  font:inherit;
+  padding:var(--space-3) var(--space-4);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-choice);
+  background:var(--background);
+  color:inherit;
+  font-size:16px;font-weight:650;
+  cursor:pointer;
+  min-height:48px;min-width:80px;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:border-color 120ms ease-out,background-color 120ms ease-out;
+}
+.choice:hover{border-color:var(--primary)}
+.choice[data-state="selected"]{
+  border-color:var(--primary);background:var(--accent);
+}
+.choice[data-state="correct"]{
+  border-color:var(--success);background:var(--success);color:var(--primary-foreground);
+}
+.choice[data-state="wrong"]{
+  border-color:var(--destructive);
+}
+
+/* --- Number line ticks (line-type questions) --- */
+.numberline{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+  margin-top:var(--space-3);position:relative;
+}
+.tick{
+  position:relative;background:none;border:0;
+  padding:var(--space-4) 0 var(--space-2);
+  cursor:pointer;color:inherit;
+  display:flex;flex-direction:column;align-items:center;gap:var(--space-2);
+  min-height:48px;
+  transition:transform 120ms ease-out;
+}
+.tick:before{
+  content:"";width:2px;height:36px;
+  background:var(--border);order:0;
+}
+.tick .label{
+  font-size:14px;font-weight:650;
+  color:var(--muted-foreground);
+  transition:color 120ms ease-out;
+}
+.tick .knob{
+  width:20px;height:20px;border-radius:50%;
+  border:1px solid var(--primary);
+  background:var(--card);
+  margin-top:-37px;
+  transition:background-color 120ms ease-out,border-color 120ms ease-out;
+}
+.tick[data-state="selected"] .knob{background:var(--primary)}
+.tick[data-state="selected"] .label{color:var(--foreground)}
+.tick[data-state="correct"] .knob{
+  background:var(--success);border-color:var(--success);
+}
+.tick[data-state="correct"]{color:var(--primary-foreground)}
+.tick[data-state="wrong"] .knob{
+  border-color:var(--destructive);background:var(--card);
+}
+
+/* --- Feedback --- */
+.feedback{
+  min-height:22px;font-size:14px;font-weight:600;
+  margin:var(--space-4) 0 var(--space-2);
+}
+.feedback.ok{color:var(--success)}
+.feedback.bad{color:var(--destructive)}
+
+/* --- Action buttons --- */
+.actions{display:flex;gap:10px;margin-top:var(--space-2)}
+.actions button{
+  font:inherit;border:0;border-radius:var(--radius-md);
+  padding:var(--space-3) var(--space-5);
+  font-size:15px;font-weight:750;
+  min-height:48px;
+  cursor:pointer;
+  transition:transform 120ms ease-out,opacity 120ms ease-out,background-color 120ms ease-out;
+}
+.actions button:active{transform:scale(.98)}
+.actions .primary-btn{
+  background:var(--primary);color:var(--primary-foreground);
+}
+.actions .primary-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.actions .ghost{
+  background:var(--accent);color:var(--foreground);
+}
+.actions .ghost:hover{opacity:.85}
+
+/* ===================================================================
+   COMPLETE SCREEN
+   =================================================================== */
+.complete-screen{text-align:center;padding:var(--space-5) var(--space-3)}
+.complete-pip{display:block;margin:0 auto var(--space-4)}
+.complete-title{font-size:26px;font-weight:780;line-height:1.2;margin:0 0 var(--space-3)}
+.complete-stars{
+  display:flex;align-items:center;justify-content:center;gap:var(--space-2);
+  margin:0 0 var(--space-2);
+  font-size:18px;font-weight:700;
+}
+.complete-star-row{display:flex;align-items:center;gap:var(--space-2)}
+.complete-star{
+  opacity:0;transform:scale(0);
+  animation:starPop 280ms cubic-bezier(.34,1.56,.64,1) forwards;
+}
+.complete-star:nth-child(1){animation-delay:0ms}
+.complete-star:nth-child(2){animation-delay:120ms}
+.complete-star:nth-child(3){animation-delay:240ms}
+.complete-star-count{color:var(--foreground)}
+.complete-copy{
+  font-size:14px;color:var(--muted-foreground);
+  margin:0 0 var(--space-5);line-height:1.5;
+  max-width:36ch;margin-left:auto;margin-right:auto;
+}
+.replay-btn{
+  border:0;border-radius:var(--radius-md);
+  padding:var(--space-3) var(--space-6);
+  font-size:15px;font-weight:750;
+  background:var(--accent);color:var(--foreground);
+  cursor:pointer;min-height:48px;
+  transition:transform 120ms ease-out,opacity 120ms ease-out;
+}
+.replay-btn:hover{opacity:.85}
+.replay-btn:active{transform:scale(.98)}
+
+/* ===================================================================
+   MANIFEST ERROR
+   =================================================================== */
+.manifest-error{
+  padding:var(--space-5);text-align:center;
+  font-size:14px;color:var(--destructive);font-weight:600;
+}
+
+/* ===================================================================
+   ASIDE  (Under the hood — quiet secondary)
+   =================================================================== */
+.aside-panel{
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:var(--space-4);
+}
+.aside-panel h2{
+  font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+  margin:0 0 var(--space-3);color:var(--muted-foreground);font-weight:700;
+}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2);font-size:13px}
+.checks li{display:flex;gap:var(--space-2);align-items:flex-start;line-height:1.4}
+.dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--muted-foreground);
+  margin-top:5px;flex:0 0 6px;
+  opacity:.5;
+}
+.aside-panel details{
+  margin-top:var(--space-3);
+  border-top:1px solid var(--border);
+  padding-top:var(--space-3);
+}
+.aside-panel summary{
+  cursor:pointer;font-size:13px;font-weight:650;
+  color:var(--muted-foreground);
+  list-style:none;
+  display:flex;align-items:center;gap:var(--space-1);
+  min-height:48px;
+  padding:var(--space-2) 0;
+}
+.aside-panel summary::-webkit-details-marker{display:none}
+.aside-panel summary::before{
+  content:"";display:inline-block;
+  width:0;height:0;
+  border-left:5px solid var(--muted-foreground);
+  border-top:4px solid transparent;border-bottom:4px solid transparent;
+  transition:transform 120ms ease-out;
+}
+.aside-panel details[open] summary::before{transform:rotate(90deg)}
+.aside-panel pre{
+  font-family:var(--font-mono);
+  font-size:11.5px;line-height:1.45;
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  max-width:100%;
+  min-width:0;
+  background:var(--accent);
+  padding:var(--space-3);
+  border-radius:var(--radius-sm);
+  margin:var(--space-2) 0 0;
+  color:var(--foreground);
+}
+.aside-tiny{
+  font-size:12px;color:var(--muted-foreground);
+  margin:var(--space-3) 0 0;line-height:1.4;
+}
+
+/* ===================================================================
+   FOOTER
+   =================================================================== */
+footer{
+  font-size:12px;color:var(--muted-foreground);
+  margin-top:var(--space-4);line-height:1.4;
+}
+
+/* ===================================================================
+   SCREEN READER ONLY
+   =================================================================== */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* ===================================================================
+   ANIMATIONS  (all transform/opacity only, ≤300ms)
+   =================================================================== */
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  12.5%{transform:translateX(-4px)}
+  37.5%{transform:translateX(4px)}
+  62.5%{transform:translateX(-4px)}
+  87.5%{transform:translateX(4px)}
+}
+.shake{animation:shake 300ms ease-in-out}
+
+@keyframes starPop{
+  0%{transform:scale(0);opacity:0}
+  60%{transform:scale(1.15);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+
+/* Answer area fade for question swap */
+.answer-fade{transition:opacity 150ms ease-in-out}
+.answer-fade-out{opacity:0}
+
+/* ===================================================================
+   REDUCED MOTION
+   =================================================================== */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:0.01s !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01s !important;
+  }
+  .trail-fill{transition:none}
+  .complete-star{opacity:1;transform:scale(1)}
+}
+
+/* ===================================================================
+   RESPONSIVE
+   =================================================================== */
+@media(max-width:760px){
+  .wrap{padding:var(--space-5) 14px var(--space-4)}
+  .panel{padding:var(--space-4)}
+  .prompt{font-size:19px}
+  .tick .label{font-size:12px}
+  h1{font-size:26px}
+  .toplink{padding:8px 12px;font-size:12px}
+}
+@media(max-width:420px){
+  .choices{gap:var(--space-2)}
+  .choice{padding:var(--space-2) var(--space-3);font-size:15px;min-width:70px}
+  .numberline{gap:0}
+  .tick{padding:var(--space-3) 0 var(--space-2)}
+  .tick .label{font-size:11px}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="tophead">
     <div>
-      <p class="eyebrow">Lesson template prototype · generated from a lesson manifest</p>
-      <h1>Fractions on a number line</h1>
-      <p class="sub">A 3-question sample lesson. Same template + new manifest = tomorrow's lesson, without new layout code.</p>
+      <p class="eyebrow" data-detect-ignore="all-caps-body">Lesson template prototype</p>
+      <h1 data-testid="page-title">Fractions on a number line</h1>
+      <p class="sub">Three fraction questions powered by one reusable template.</p>
     </div>
-    <a class="toplink" href="flow.html">View the 7-step build flow →</a>
+    <a class="toplink" href="flow.html">View the 7-step build flow <span aria-hidden="true">→</span></a>
   </header>
   <div class="grid">
-    <section class="panel" aria-live="polite">
-      <div class="lhead"><span id="qcount">Question 1 of 3</span><span id="score">Score 0</span></div>
-      <div class="progress"><div id="bar"></div></div>
-      <div id="prompt" class="prompt"></div>
-      <div id="answerArea"></div>
-      <p id="feedback" class="feedback"></p>
-      <div class="actions" id="actions">
-        <button type="button" id="check" disabled>Check answer</button>
-        <button type="button" id="next" class="ghost" hidden>Next</button>
+    <section class="panel" id="game-panel">
+
+      <!-- ====== START SCREEN ====== -->
+      <div data-testid="screen-start" id="screen-start" class="start-screen">
+        <!-- Pip hero SVG (inline, no external assets) -->
+        <svg class="pip-hero" viewBox="0 0 80 88" width="80" height="88" aria-hidden="true" fill="none">
+          <ellipse cx="40" cy="56" rx="22" ry="20" fill="var(--primary)" opacity=".10"/>
+          <ellipse cx="40" cy="56" rx="20" ry="18" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5"/>
+          <circle cx="40" cy="30" r="16" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5"/>
+          <circle cx="34" cy="28" r="2.5" fill="var(--foreground)"/>
+          <circle cx="46" cy="28" r="2.5" fill="var(--foreground)"/>
+          <circle cx="34.8" cy="27" r=".8" fill="var(--card)"/>
+          <circle cx="46.8" cy="27" r=".8" fill="var(--card)"/>
+          <path d="M37.5 34 L42.5 34 L40 38Z" fill="var(--reward)"/>
+          <ellipse cx="29" cy="34" rx="3" ry="2" fill="var(--destructive)" opacity=".10"/>
+          <ellipse cx="51" cy="34" rx="3" ry="2" fill="var(--destructive)" opacity=".10"/>
+          <path d="M20 52 Q15 58 22 64" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/>
+          <path d="M34 74 L32 82 M34 74 L36 82" stroke="var(--reward)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M46 74 L44 82 M46 74 L48 82" stroke="var(--reward)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h2 class="start-title">Your mission</h2>
+        <p class="start-mission">Travel 3 stops on the number line trail. Answer each fraction question correctly to earn a star.</p>
+        <div class="start-trail" aria-hidden="true">
+          <div class="start-trail-dot">1</div>
+          <div class="start-trail-seg"></div>
+          <div class="start-trail-dot">2</div>
+          <div class="start-trail-seg"></div>
+          <div class="start-trail-dot">3</div>
+        </div>
+        <button type="button" class="start-btn" data-testid="btn-start" id="btn-start">Start</button>
       </div>
-      <div id="done" hidden></div>
+
+      <!-- ====== GAME SCREEN ====== -->
+      <div data-testid="screen-game" id="screen-game" hidden>
+        <div class="lhead">
+          <span data-testid="q-count" id="qcount">Question 1 of 3</span>
+          <span data-testid="score" id="score">
+            <svg class="icon-star-sm" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="var(--reward)"/></svg>
+            <span id="score-num">0</span>
+          </span>
+        </div>
+
+        <!-- 3-stop trail -->
+        <div class="trail" data-testid="progress-bar" role="img" aria-label="Progress: question 1 of 3" id="trail-container">
+          <div class="trail-track"><div class="trail-fill" id="bar"></div></div>
+          <div class="trail-stops">
+            <div class="trail-stop" data-stop="0" data-state="current">
+              <span class="trail-stop-num">1</span>
+              <!-- Pip mini on current stop -->
+              <svg class="trail-pip" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" fill="none">
+                <circle cx="16" cy="16" r="10" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>
+                <circle cx="13" cy="14" r="1.5" fill="var(--foreground)"/>
+                <circle cx="19" cy="14" r="1.5" fill="var(--foreground)"/>
+                <path d="M14.5 18 L17.5 18 L16 20Z" fill="var(--reward)"/>
+              </svg>
+            </div>
+            <div class="trail-stop" data-stop="1" data-state="future">
+              <span class="trail-stop-num">2</span>
+              <svg class="trail-pip" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" fill="none">
+                <circle cx="16" cy="16" r="10" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>
+                <circle cx="13" cy="14" r="1.5" fill="var(--foreground)"/>
+                <circle cx="19" cy="14" r="1.5" fill="var(--foreground)"/>
+                <path d="M14.5 18 L17.5 18 L16 20Z" fill="var(--reward)"/>
+              </svg>
+            </div>
+            <div class="trail-stop" data-stop="2" data-state="future">
+              <span class="trail-stop-num">3</span>
+              <svg class="trail-pip" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" fill="none">
+                <circle cx="16" cy="16" r="10" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>
+                <circle cx="13" cy="14" r="1.5" fill="var(--foreground)"/>
+                <circle cx="19" cy="14" r="1.5" fill="var(--foreground)"/>
+                <path d="M14.5 18 L17.5 18 L16 20Z" fill="var(--reward)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div data-testid="prompt" id="prompt" class="prompt"></div>
+        <div data-testid="answer-area" id="answerArea" class="answer-fade"></div>
+        <p data-testid="feedback" id="feedback" class="feedback"></p>
+        <p data-testid="sr-status" id="sr-status" class="sr-only" role="status" aria-live="polite"></p>
+        <div class="actions" id="actions">
+          <button type="button" data-testid="btn-check" id="check" class="primary-btn" disabled>Check</button>
+          <button type="button" data-testid="btn-next" id="next" class="ghost" hidden>Next</button>
+        </div>
+      </div>
+
+      <!-- ====== COMPLETE SCREEN ====== -->
+      <div data-testid="screen-complete" id="screen-complete" hidden class="complete-screen">
+        <!-- Pip celebrating (small) -->
+        <svg class="complete-pip" viewBox="0 0 80 88" width="64" height="70" aria-hidden="true" fill="none">
+          <ellipse cx="40" cy="56" rx="22" ry="20" fill="var(--primary)" opacity=".10"/>
+          <ellipse cx="40" cy="56" rx="20" ry="18" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5"/>
+          <circle cx="40" cy="30" r="16" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5"/>
+          <circle cx="34" cy="28" r="2.5" fill="var(--foreground)"/>
+          <circle cx="46" cy="28" r="2.5" fill="var(--foreground)"/>
+          <circle cx="34.8" cy="27" r=".8" fill="var(--card)"/>
+          <circle cx="46.8" cy="27" r=".8" fill="var(--card)"/>
+          <path d="M37.5 34 L42.5 34 L40 38Z" fill="var(--reward)"/>
+          <ellipse cx="29" cy="34" rx="3" ry="2" fill="var(--destructive)" opacity=".10"/>
+          <ellipse cx="51" cy="34" rx="3" ry="2" fill="var(--destructive)" opacity=".10"/>
+          <path d="M20 48 Q14 42 18 36" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/>
+          <path d="M60 48 Q66 42 62 36" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/>
+          <path d="M34 74 L32 82 M34 74 L36 82" stroke="var(--reward)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M46 74 L44 82 M46 74 L48 82" stroke="var(--reward)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h2 class="complete-title" tabindex="-1" id="complete-heading">Trail complete</h2>
+        <p class="complete-stars" id="complete-stars" data-testid="complete-stars">
+          <span class="complete-star-row" id="complete-star-row"></span>
+          <span class="complete-star-count" id="complete-star-text"></span>
+          <span class="sr-only" id="complete-star-sr"></span>
+        </p>
+        <p class="complete-copy" id="complete-copy" data-testid="complete-copy"></p>
+        <button type="button" class="replay-btn" data-testid="btn-replay" id="btn-replay">Replay</button>
+      </div>
+
+      <!-- ====== MANIFEST ERROR ====== -->
+      <div data-testid="manifest-error" id="manifest-error" hidden class="manifest-error"></div>
     </section>
-    <aside class="panel">
-      <h2>Assembly log</h2>
+
+    <aside class="aside-panel" aria-label="Under the hood">
+      <h2>Under the hood</h2>
       <ul class="checks">
-        <li><span class="dot"></span><span>lesson.manifest loaded — 3 activities, answer key, hint text</span></li>
-        <li><span class="dot"></span><span>template selected — number line + multiple choice</span></li>
-        <li><span class="dot"></span><span>audio / narration slot reserved for this lesson</span></li>
-        <li><span class="dot"></span><span>scoring, attempts and progress tracking enabled</span></li>
+        <li><span class="dot"></span><span>Manifest drives all 3 items</span></li>
+        <li><span class="dot"></span><span>Same template renders every item</span></li>
+        <li><span class="dot"></span><span>No audio or saved progress in this prototype</span></li>
       </ul>
-      <details>
+      <details data-testid="manifest-details" id="manifest-details">
         <summary>View manifest excerpt</summary>
-        <pre>{
-  "lesson": "Fractions on a number line",
-  "template": "number-line + choice",
-  "items": 3,
-  "assets": ["prompt_audio.mp3", "hint_01.mp3"],
-  "passing": "all_correct"
-}</pre>
+        <pre data-testid="manifest-excerpt" id="manifest-excerpt"></pre>
       </details>
-      <p class="tiny">No custom screen code is written for this lesson. The next lesson supplies new numbers and text.</p>
+      <p class="aside-tiny">No custom screen code is written for this lesson. The next lesson supplies new numbers and text.</p>
     </aside>
   </div>
   <footer>Prototype based on the posted job requirements · not a delivered client build.</footer>
 </main>
+
+<script id="lesson-manifest" type="application/json">
+{
+  "lesson": "Fractions on a number line",
+  "template": "number-line + choice",
+  "items": [
+    {
+      "type": "line",
+      "prompt": "Click the point that shows 3/4.",
+      "options": ["0", "1/4", "2/4", "3/4", "1"],
+      "answer": 3,
+      "hint": "Start at 0: each step is one quarter.",
+      "explanation": "3/4 is three quarter-steps from 0."
+    },
+    {
+      "type": "choice",
+      "prompt": "Which fraction is equal to 2/4?",
+      "options": ["1/2", "2/3", "4/4"],
+      "answer": 0,
+      "hint": "2/4 is the same amount as one half.",
+      "explanation": "2/4 and 1/2 cover the same part of the whole."
+    },
+    {
+      "type": "choice",
+      "prompt": "A recipe needs 3/4 cup of milk. How many eighths is that?",
+      "options": ["4/8", "6/8", "8/8"],
+      "answer": 1,
+      "hint": "Each quarter is two eighths.",
+      "explanation": "6/8 is the same as 3/4."
+    }
+  ]
+}
+</script>
 <script>
 (function(){
-  var qs = [
-    {type:'line', prompt:'Click the point that shows 3/4.', options:['0','1/4','2/4','3/4','1'], answer:3, hint:'Start at 0: each step is one quarter.'},
-    {type:'choice', prompt:'Which fraction is equal to 2/4?', options:['1/2','2/3','4/4'], answer:0, hint:'2/4 is the same amount as one half.'},
-    {type:'choice', prompt:'A recipe needs 3/4 cup of milk. How many eighths is that?', options:['4/8','6/8','8/8'], answer:1, hint:'Each quarter is two eighths.'}
-  ];
-  var i=0, selected=-1, score=0, locked=false;
-  var $=function(id){return document.getElementById(id)};
-  function render(){
-    locked=false; selected=-1;
-    $('done').hidden=true; $('actions').hidden=false;
-    var q=qs[i];
-    var line, box;
-    $('qcount').textContent='Question '+(i+1)+' of '+qs.length;
-    $('score').textContent='Score '+score;
-    $('bar').style.width=Math.round(i/qs.length*100)+'%';
-    $('prompt').textContent=q.prompt;
-    $('feedback').textContent=''; $('feedback').className='feedback';
-    $('check').disabled=true; $('next').hidden=true;
-    var area=$('answerArea'); area.innerHTML='';
-    if(q.type==='line'){
-      line=document.createElement('div'); line.className='numberline';
-      q.options.forEach(function(label,idx){
-        var b=document.createElement('button'); b.type='button'; b.className='tick';
-        b.innerHTML='<span class="knob"></span><span class="label">'+label+'</span>';
-        b.setAttribute('aria-label','Point '+label);
-        b.onclick=function(){ if(locked)return; selected=idx; Array.prototype.forEach.call(line.children,function(c){c.classList.remove('selected')}); b.classList.add('selected'); $('check').disabled=false; };
-        line.appendChild(b);
-      });
-      area.appendChild(line);
+  "use strict";
+  // --- Parse manifest ---
+  var manifest, items;
+  var manifestEl = document.getElementById("lesson-manifest");
+  try {
+    if (!manifestEl) throw new Error("Manifest script element not found");
+    manifest = JSON.parse(manifestEl.textContent);
+    if (!manifest || !Array.isArray(manifest.items) || manifest.items.length < 1) {
+      throw new Error("Manifest items array is missing or empty");
+    }
+    items = manifest.items;
+    for (var v = 0; v < items.length; v++) {
+      var it = items[v];
+      if (it.type !== "line" && it.type !== "choice") throw new Error("Item " + v + ": invalid type");
+      if (!Array.isArray(it.options)) throw new Error("Item " + v + ": options not array");
+      if (typeof it.answer !== "number" || !Number.isInteger(it.answer) || it.answer < 0 || it.answer >= it.options.length) throw new Error("Item " + v + ": answer must be integer in range");
+    }
+  } catch(err) {
+    var errEl = document.getElementById("manifest-error");
+    if (errEl) {
+      errEl.hidden = false;
+      errEl.textContent = "The lesson manifest could not be loaded. Please reload the page or contact support.";
+    }
+    var startScreen = document.getElementById("screen-start");
+    if (startScreen) { startScreen.hidden = true; }
+    return;
+  }
+
+  // --- State machine ---
+  var state = "START";
+  var qIndex = 0;
+  var stars = 0;
+  var attempts = [];
+  for (var a = 0; a < items.length; a++) attempts.push(0);
+  var selected = -1;
+  var firstTryAwarded = [];
+  for (var f = 0; f < items.length; f++) firstTryAwarded.push(false);
+
+  // --- DOM refs ---
+  var $ = function(id){ return document.getElementById(id); };
+  var screenStart = $("screen-start");
+  var screenGame = $("screen-game");
+  var screenComplete = $("screen-complete");
+  var qcountEl = $("qcount");
+  var scoreNumEl = $("score-num");
+  var barEl = $("bar");
+  var promptEl = $("prompt");
+  var answerArea = $("answerArea");
+  var feedbackEl = $("feedback");
+  var srStatus = $("sr-status");
+  var checkBtn = $("check");
+  var nextBtn = $("next");
+  var btnStart = $("btn-start");
+  var btnReplay = $("btn-replay");
+  var completeStarRow = $("complete-star-row");
+  var completeStarText = $("complete-star-text");
+  var completeStarSr = $("complete-star-sr");
+  var completeCopyEl = $("complete-copy");
+  var completeHeading = $("complete-heading");
+  var manifestExcerptEl = $("manifest-excerpt");
+  var trailContainer = $("trail-container");
+  var trailStops = document.querySelectorAll(".trail-stop");
+
+  // --- Helpers ---
+  function showScreen(which) {
+    screenStart.hidden = which !== "start";
+    screenGame.hidden = which !== "game";
+    screenComplete.hidden = which !== "complete";
+  }
+
+  function announce(text) {
+    srStatus.textContent = "";
+    void srStatus.offsetHeight;
+    srStatus.textContent = text;
+  }
+
+  function clearOptions() {
+    while (answerArea.firstChild) answerArea.removeChild(answerArea.firstChild);
+  }
+
+  function setOptionState(btn, newState) {
+    btn.setAttribute("data-state", newState);
+  }
+
+  function updateScoreDisplay() {
+    scoreNumEl.textContent = stars;
+  }
+
+  function updateProgress() {
+    barEl.style.transform = "scaleX(" + (qIndex / items.length) + ")";
+    // Update trail stops
+    for (var i = 0; i < trailStops.length; i++) {
+      var stop = trailStops[i];
+      if (i < qIndex) {
+        stop.setAttribute("data-state", "completed");
+      } else if (i === qIndex) {
+        stop.setAttribute("data-state", "current");
+      } else {
+        stop.setAttribute("data-state", "future");
+      }
+    }
+    // Update trail aria-label
+    trailContainer.setAttribute("aria-label", "Progress: question " + (qIndex + 1) + " of " + items.length);
+  }
+
+  // --- SVG star helper ---
+  var STAR_PATH = "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z";
+  function createStarSvg(filled, size) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", size || 28);
+    svg.setAttribute("height", size || 28);
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("complete-star");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", STAR_PATH);
+    if (filled) {
+      path.setAttribute("fill", "var(--reward)");
     } else {
-      box=document.createElement('div'); box.className='choices';
-      q.options.forEach(function(label,idx){
-        var b=document.createElement('button'); b.type='button'; b.className='choice'; b.textContent=label;
-        b.onclick=function(){ if(locked)return; selected=idx; Array.prototype.forEach.call(box.children,function(c){c.classList.remove('selected')}); b.classList.add('selected'); $('check').disabled=false; };
-        box.appendChild(b);
-      });
-      area.appendChild(box);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "var(--border)");
+      path.setAttribute("stroke-width", "1.5");
+    }
+    svg.appendChild(path);
+    return svg;
+  }
+
+  // --- Render completion stars ---
+  function renderCompletionStars() {
+    // Clear
+    while (completeStarRow.firstChild) completeStarRow.removeChild(completeStarRow.firstChild);
+    // Add star SVGs
+    for (var i = 0; i < items.length; i++) {
+      var star = createStarSvg(i < stars, 28);
+      star.style.animationDelay = (i * 120) + "ms";
+      completeStarRow.appendChild(star);
+    }
+    completeStarText.textContent = stars + "/" + items.length;
+    completeStarSr.textContent = "Stars " + stars + " of " + items.length;
+  }
+
+  // --- Render a question ---
+  function renderQuestion() {
+    state = "PLAYING";
+    selected = -1;
+    var item = items[qIndex];
+    qcountEl.textContent = "Question " + (qIndex + 1) + " of " + items.length;
+    updateScoreDisplay();
+    updateProgress();
+
+    // Fade-in effect
+    promptEl.classList.add("fading");
+    answerArea.classList.add("answer-fade-out");
+
+    // Set content immediately (synchronous state change)
+    promptEl.textContent = item.prompt;
+    feedbackEl.textContent = "";
+    feedbackEl.className = "feedback";
+    checkBtn.disabled = true;
+    nextBtn.hidden = true;
+    clearOptions();
+    announce("Question " + (qIndex + 1) + " of " + items.length + ". " + item.prompt);
+
+    if (item.type === "line") {
+      var line = document.createElement("div");
+      line.className = "numberline";
+      line.setAttribute("role", "radiogroup");
+      line.setAttribute("aria-labelledby", "prompt");
+      for (var i = 0; i < item.options.length; i++) {
+        (function(idx, label){
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tick";
+          btn.setAttribute("data-testid", "option-" + idx);
+          btn.setAttribute("data-state", "idle");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", "false");
+          btn.setAttribute("tabindex", "-1");
+          btn.setAttribute("aria-label", "Point " + label + " on the number line");
+          var knob = document.createElement("span");
+          knob.className = "knob";
+          var lbl = document.createElement("span");
+          lbl.className = "label";
+          lbl.textContent = label;
+          btn.appendChild(knob);
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function(){
+            selectOption(idx, line);
+          });
+          line.appendChild(btn);
+        })(i, item.options[i]);
+      }
+      answerArea.appendChild(line);
+      // Roving tabindex: first option tabbable, rest -1
+      var firstLineOpt = line.querySelector(".tick");
+      if (firstLineOpt) firstLineOpt.setAttribute("tabindex", "0");
+      line.addEventListener("keydown", handleRadioKeydown);
+    } else {
+      var box = document.createElement("div");
+      box.className = "choices";
+      box.setAttribute("role", "radiogroup");
+      box.setAttribute("aria-labelledby", "prompt");
+      for (var j = 0; j < item.options.length; j++) {
+        (function(idx, label){
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice";
+          btn.setAttribute("data-testid", "option-" + idx);
+          btn.setAttribute("data-state", "idle");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", "false");
+          btn.setAttribute("tabindex", "-1");
+          btn.textContent = label;
+          btn.addEventListener("click", function(){
+            selectOption(idx, box);
+          });
+          box.appendChild(btn);
+        })(j, item.options[j]);
+      }
+      answerArea.appendChild(box);
+      // Roving tabindex: first option tabbable, rest -1
+      var firstChoiceOpt = box.querySelector(".choice");
+      if (firstChoiceOpt) firstChoiceOpt.setAttribute("tabindex", "0");
+      box.addEventListener("keydown", handleRadioKeydown);
+    }
+
+    // Focus first option after render
+    var firstOpt = answerArea.querySelector("[role=\"radio\"]");
+    if (firstOpt) firstOpt.focus();
+
+    // Trigger fade-in (force reflow then remove fading class)
+    void promptEl.offsetHeight;
+    promptEl.classList.remove("fading");
+    answerArea.classList.remove("answer-fade-out");
+  }
+
+  // Roving tabindex + arrow key handler for radiogroups
+  function handleRadioKeydown(e) {
+    var container = e.currentTarget;
+    var opts = Array.prototype.slice.call(container.querySelectorAll("[role=\"radio\"]"));
+    var idx = opts.indexOf(e.target);
+    if (idx < 0) return;
+    var nextIdx = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      nextIdx = (idx + 1) % opts.length;
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      nextIdx = (idx - 1 + opts.length) % opts.length;
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = opts.length - 1;
+    } else if (e.key === "Enter" || e.key === " ") {
+      // Enter or Space: select the currently focused option
+      e.preventDefault();
+      selectOption(idx, container);
+      return;
+    }
+    if (nextIdx >= 0) {
+      e.preventDefault();
+      selectOption(nextIdx, container);
+      opts[nextIdx].focus();
     }
   }
-  $('check').onclick=function(){
-    if(selected<0||locked)return;
-    var q=qs[i]; var nodes=$('answerArea').querySelectorAll('.tick,.choice');
-    if(selected===q.answer){
-      locked=true; score++; $('score').textContent='Score '+score; nodes[selected].classList.add('correct');
-      $('feedback').textContent='Correct — '+(i===qs.length-1?'6/8 is the same as 3/4.':'ready for the next question.'); $('feedback').className='feedback ok';
-      $('check').disabled=true; $('next').hidden=false; $('next').textContent=(i===qs.length-1?'See result':'Next question');
-    } else {
-      nodes[selected].classList.add('wrong'); $('feedback').textContent='Not quite. '+q.hint; $('feedback').className='feedback bad';
+
+  function selectOption(idx, container) {
+    if (state === "COMPLETE") return;
+    selected = idx;
+    var children = container.children;
+    for (var i = 0; i < children.length; i++) {
+      var child = children[i];
+      var prev = child.getAttribute("data-state");
+      if (prev === "selected" || prev === "wrong") {
+        setOptionState(child, "idle");
+        child.classList.remove("shake");
+      }
+      // Roving tabindex: selected option tabbable, rest -1
+      child.setAttribute("tabindex", i === idx ? "0" : "-1");
+      child.setAttribute("aria-checked", i === idx ? "true" : "false");
     }
-  };
-  $('next').onclick=function(){
-    i++;
-    if(i>=qs.length){
-      $('actions').hidden=true; $('answerArea').innerHTML=''; $('prompt').textContent=''; $('feedback').textContent=''; $('qcount').textContent='Lesson complete'; $('score').textContent='Score '+score+'/'+qs.length; $('bar').style.width='100%';
-      $('done').hidden=false; $('done').innerHTML='<p class="big">Lesson complete — '+score+'/'+qs.length+'</p><p>The same template is ready for the next manifest. Scoring, progress and feedback came with it.</p><button type="button" class="ghost" id="restart">Replay lesson</button>';
-      $('restart').onclick=function(){ i=0; score=0; $('actions').hidden=false; render(); };
-    } else render();
-  };
-  render();
+    setOptionState(children[idx], "selected");
+    if (state === "FEEDBACK_RETRY") {
+      state = "PLAYING";
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback";
+    }
+    checkBtn.disabled = false;
+  }
+
+  // --- Check ---
+  function doCheck() {
+    if (selected < 0) return;
+    state = "CHECK";
+    var item = items[qIndex];
+    var container = answerArea.firstChild;
+    var nodes = container.children;
+
+    if (selected === item.answer) {
+      state = "FEEDBACK_OK";
+      setOptionState(nodes[selected], "correct");
+      if (attempts[qIndex] === 0) {
+        stars++;
+        firstTryAwarded[qIndex] = true;
+      }
+      updateScoreDisplay();
+      feedbackEl.textContent = item.explanation;
+      feedbackEl.className = "feedback ok";
+      checkBtn.disabled = true;
+      nextBtn.hidden = false;
+      if (qIndex >= items.length - 1) {
+        nextBtn.textContent = "See result";
+      } else {
+        nextBtn.textContent = "Next";
+      }
+      announce("Correct! " + item.explanation);
+      // Focus Next button after correct answer
+      nextBtn.focus();
+    } else {
+      state = "FEEDBACK_RETRY";
+      attempts[qIndex]++;
+      setOptionState(nodes[selected], "wrong");
+      // Trigger shake animation
+      nodes[selected].classList.remove("shake");
+      void nodes[selected].offsetWidth; // force reflow
+      nodes[selected].classList.add("shake");
+      feedbackEl.textContent = item.hint;
+      feedbackEl.className = "feedback bad";
+      announce("Not quite. " + item.hint);
+    }
+  }
+
+  // --- Next ---
+  function doNext() {
+    qIndex++;
+    if (qIndex >= items.length) {
+      showComplete();
+    } else {
+      renderQuestion();
+      // Focus first option after rendering new question
+      var firstOpt = answerArea.querySelector("[role=\"radio\"]");
+      if (firstOpt) firstOpt.focus();
+    }
+  }
+
+  // --- Complete ---
+  function showComplete() {
+    state = "COMPLETE";
+    showScreen("complete");
+    renderCompletionStars();
+    var copy = "";
+    if (stars === items.length) {
+      copy = "Perfect — you earned every star on the first try.";
+    } else if (stars >= 2) {
+      copy = "Great work — you are building strong fraction skills.";
+    } else if (stars === 1) {
+      copy = "Good start — try again to earn more stars.";
+    } else {
+      copy = "Keep practising — each attempt makes you stronger.";
+    }
+    completeCopyEl.textContent = copy;
+    barEl.style.transform = "scaleX(1)";
+    // Mark all trail stops completed
+    for (var i = 0; i < trailStops.length; i++) {
+      trailStops[i].setAttribute("data-state", "completed");
+    }
+    announce("Trail complete. Stars " + stars + " of " + items.length + ".");
+    // Focus complete heading synchronously (no timers — DESIGN.md §10 State Rules)
+    completeHeading.focus();
+  }
+
+  // --- Replay ---
+  function doReplay() {
+    qIndex = 0;
+    stars = 0;
+    selected = -1;
+    for (var r = 0; r < items.length; r++) {
+      attempts[r] = 0;
+      firstTryAwarded[r] = false;
+    }
+    state = "PLAYING";
+    showScreen("game");
+    renderQuestion();
+    // Focus first option after replay
+    var firstOpt = answerArea.querySelector("[role=\"radio\"]");
+    if (firstOpt) firstOpt.focus();
+  }
+
+  // --- Event listeners ---
+  btnStart.addEventListener("click", function(){
+    showScreen("game");
+    renderQuestion();
+  });
+  checkBtn.addEventListener("click", function(){
+    if (state !== "PLAYING" && state !== "FEEDBACK_RETRY") return;
+    doCheck();
+  });
+  nextBtn.addEventListener("click", function(){
+    if (state !== "FEEDBACK_OK") return;
+    doNext();
+  });
+  btnReplay.addEventListener("click", function(){
+    doReplay();
+  });
+
+  // --- Render manifest excerpt (dynamic, from parsed manifest) ---
+  function renderManifestExcerpt() {
+    var excerpt = {
+      lesson: manifest.lesson,
+      template: manifest.template,
+      items: [items[0]]
+    };
+    manifestExcerptEl.textContent = JSON.stringify(excerpt, null, 2);
+  }
+
+  // --- Init ---
+  renderManifestExcerpt();
+  showScreen("start");
 })();
 </script>
 </body>
