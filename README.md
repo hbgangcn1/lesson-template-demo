@@ -9,7 +9,7 @@ Self-initiated prototype for a 10-week interactive math learning program, built 
 
 ## What is here
 
-- **Fractions on a number line** — a 3-question interactive lesson with instant feedback, scoring, progress bar and completion screen.
+- **Pip's Number Line Trail** — a 3-question fractions mini-game: Start, one question at a time with Check, feedback and retry, first-try stars, a 3-stop progress trail, completion with star count and Replay. Manifest-driven, zero external dependencies. Prototype, not a delivered client build.
 - **Build flow** — a one-page production flow for turning supplied lesson scripts, graphics and audio into reusable lesson packages.
 
 The lesson is plain HTML, CSS and JavaScript with no external dependencies. It is intentionally labeled as a prototype, not delivered work.
