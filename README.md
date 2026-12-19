@@ -1,0 +1,19 @@
+# Lesson Template Prototype
+
+Self-initiated prototype for a 10-week interactive math learning program, built as an application sample for a public Upwork job post. Not a client delivery; no client data or assets are used.
+
+## Live pages
+
+- [Interactive lesson prototype](https://hbgangcn1.github.io/lesson-template-demo/)
+- [Proposed 7-step build flow](https://hbgangcn1.github.io/lesson-template-demo/flow.html)
+
+## What is here
+
+- **Fractions on a number line** — a 3-question interactive lesson with instant feedback, scoring, progress bar and completion screen.
+- **Build flow** — a one-page production flow for turning supplied lesson scripts, graphics and audio into reusable lesson packages.
+
+The lesson is plain HTML, CSS and JavaScript with no external dependencies. It is intentionally labeled as a prototype, not delivered work.
+
+## Run locally
+
+Open `index.html` in any modern browser. No build step or network access is required.
